@@ -3,7 +3,7 @@
 A mobile-first virtual barber studio for previewing personalized hairstyles on a user's own portrait.
 
 ## Status
-Sprint 0 architecture and Sprint 1 MVP scaffold are being implemented. The app supports local demo mode without credentials and a server-side OpenAI image-editing adapter when configured.
+Sprint 0 and Sprint 1 are committed. Sprint 2 adds six-style batch generation through the server-side image-edit API. The app supports local demo mode without credentials and a server-side OpenAI image-editing adapter when configured.
 
 ## Quick start
 
@@ -24,6 +24,10 @@ npm run dev
 ```
 
 Open http://localhost:5173. The frontend proxies `/api` to the backend.
+
+## Sprint 2: six-look generation
+
+POST /api/generate-batch creates six distinct styles from one uploaded portrait: low taper, mid fade, rounded afro, modern flat top, two-strand twists and short locs. Two provider requests run concurrently; failures are reported per style. Batch generation can make six billable image requests. Configure quotas and usage controls before public launch.
 
 ## AI provider
 Set `OPENAI_API_KEY` in the backend environment. Never put provider keys in frontend code. Without a key, the app stays in clearly labelled demo mode. See `.env.example`.
