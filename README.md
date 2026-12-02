@@ -1,0 +1,35 @@
+# AceHair Studio AI
+
+A mobile-first virtual barber studio for previewing personalized hairstyles on a user's own portrait.
+
+## Status
+Sprint 0 architecture and Sprint 1 MVP scaffold are being implemented. The app supports local demo mode without credentials and a server-side OpenAI image-editing adapter when configured.
+
+## Quick start
+
+Requirements: Node.js 20+, Python 3.11+.
+
+```bash
+# backend
+cd backend
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+
+# frontend (new terminal)
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. The frontend proxies `/api` to the backend.
+
+## AI provider
+Set `OPENAI_API_KEY` in the backend environment. Never put provider keys in frontend code. Without a key, the app stays in clearly labelled demo mode. See `.env.example`.
+
+## Privacy
+Images are processed in memory by the API; this MVP does not persist uploaded or generated images. Do not upload images without the subject's permission. Add authentication, rate limiting, retention controls and a privacy notice before public production use.
+
+## Docker
+`docker compose up --build` starts the frontend and API. Configure the API key in the backend environment if real generation is required.
