@@ -37,3 +37,6 @@ Images are processed in memory by the API; this MVP does not persist uploaded or
 
 ## Docker
 `docker compose up --build` starts the frontend and API. Configure the API key in the backend environment if real generation is required.
+
+## Sprint 3 — Accounts and saved looks
+Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in frontend build environment. Run supabase/sprint3.sql in Supabase SQL Editor and enable email/password authentication. Signed-in users can save generated images in a private Storage bucket, list saved looks and delete them. RLS and Storage policies scope records/files to the authenticated user. Never expose the service-role key in frontend code.

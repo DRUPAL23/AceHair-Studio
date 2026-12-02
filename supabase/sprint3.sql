@@ -1,0 +1,11 @@
+create extension if not exists pgcrypto;
+create table if not exists public.saved_looks(id uuid primary key default gen_random_uuid(),user_id uuid not null references auth.users(id) on delete cascade,title text not null check(char_length(title) between 1 and 100),style_name text not null,storage_path text not null unique,created_at timestamptz not null default now());
+create index if not exists saved_looks_user_created_idx on public.saved_looks(user_id,created_at desc);
+alter table public.saved_looks enable row level security;
+create policy "saved own read" on public.saved_looks for select to authenticated using(auth.uid()=user_id);
+create policy "saved own insert" on public.saved_looks for insert to authenticated with check(auth.uid()=user_id);
+create policy "saved own delete" on public.saved_looks for delete to authenticated using(auth.uid()=user_id);
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('hair-looks','hair-looks',false,10485760,array['image/png','image/jpeg','image/webp']) on conflict(id) do nothing;
+create policy "looks upload own" on storage.objects for insert to authenticated with check(bucket_id='hair-looks' and (storage.foldername(name))[1]=auth.uid()::text);
+create policy "looks read own" on storage.objects for select to authenticated using(bucket_id='hair-looks' and (storage.foldername(name))[1]=auth.uid()::text);
+create policy "looks delete own" on storage.objects for delete to authenticated using(bucket_id='hair-looks' and (storage.foldername(name))[1]=auth.uid()::text);
