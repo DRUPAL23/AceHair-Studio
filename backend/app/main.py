@@ -79,3 +79,8 @@ async def generate_batch(image:Annotated[UploadFile,File()],length:Annotated[str
     return await _make_edit(client,key,raw,mime,filename,prompt,style["id"],style["name"])
   results=await asyncio.gather(*(run(style) for style in BATCH_STYLES))
  return {"results":results,"requested":len(results),"generated":sum(1 for item in results if item.get("image_url"))}
+
+
+# Sprint 4 billing routes
+from app.billing import router as billing_router
+app.include_router(billing_router)
