@@ -40,3 +40,9 @@ Images are processed in memory by the API; this MVP does not persist uploaded or
 
 ## Sprint 3 — Accounts and saved looks
 Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in frontend build environment. Run supabase/sprint3.sql in Supabase SQL Editor and enable email/password authentication. Signed-in users can save generated images in a private Storage bucket, list saved looks and delete them. RLS and Storage policies scope records/files to the authenticated user. Never expose the service-role key in frontend code.
+
+
+## Sprint 4 — Credits and M-Pesa billing foundation
+Run `supabase/sprint4.sql` after Sprint 3. Configure the server-only variables in `backend/.env.billing.example` (never expose the Supabase service-role key or Daraja secrets in Vite). The backend exposes `GET /api/billing/packages`, `GET /api/billing/me`, `POST /api/billing/mpesa/stk-push`, and the public Daraja callback `POST /api/billing/mpesa/callback`. The UI includes KES credit packages and M-Pesa checkout. Credits are granted only after a successful callback and are deduplicated by checkout request/ledger reference.
+
+**Important:** generation credit enforcement, six-credit batch reservation/refunds, automated reconciliation, admin revenue reporting and production sandbox verification are not yet complete. Do not launch paid generation or advertise metered access until those controls are implemented and tested. Initial package prices are configurable defaults, not validated pricing research.
